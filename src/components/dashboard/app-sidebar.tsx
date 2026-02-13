@@ -1,10 +1,15 @@
 "use client"
 
+import Link from "next/link"
 import * as React from "react"
 import {
   BookOpen,
   Bot,
+  Calendar,
+  Cat,
   Command,
+  CreditCard,
+  FileText,
   Frame,
   LifeBuoy,
   Map,
@@ -12,10 +17,12 @@ import {
   Send,
   Settings2,
   SquareTerminal,
+  Star,
+  UserCheck,
 } from "lucide-react"
 
 import { NavMain } from "@/components/dashboard/nav-main"
-import { NavProjects } from "@/components/dashboard/nav-projects"
+import { NavManagement } from "@/components/dashboard/nav-management"
 import { NavUser } from "@/components/dashboard/nav-user"
 import {
   Sidebar,
@@ -39,58 +46,48 @@ const data = {
       url: "/dashboard",
       icon: SquareTerminal,
       isActive: true,
-      items: [
-        {
-          title: "Overview",
-          url: "/dashboard",
-        },
-        {
-          title: "Analytics",
-          url: "/dashboard/analytics",
-        },
-      ],
+    },
+    {
+      title: "Bookings",
+      url: "/dashboard/bookings",
+      icon: Calendar,
+    },
+    {
+      title: "Sitters",
+      url: "/dashboard/sitters",
+      icon: UserCheck,
     },
     {
       title: "Users",
       url: "/users",
       icon: Bot,
-      items: [
-        {
-          title: "All Users",
-          url: "/users",
-        },
-        {
-          title: "Admins",
-          url: "/users/admins",
-        },
-      ],
     },
     {
-      title: "Settings",
-      url: "/dashboard/settings",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "/dashboard/settings",
-        },
-        {
-          title: "Security",
-          url: "/dashboard/settings/security",
-        },
-      ],
+      title: "Cats",
+      url: "/dashboard/cats",
+      icon: Cat,
     },
   ],
-  projects: [
+  management: [
     {
-      name: "Mobile App",
-      url: "#",
-      icon: Frame,
+      name: "Reviews",
+      url: "/dashboard/reviews",
+      icon: Star,
     },
     {
-      name: "Website",
-      url: "#",
-      icon: PieChart,
+      name: "Finance",
+      url: "/dashboard/finance",
+      icon: CreditCard,
+    },
+    {
+      name: "Reports",
+      url: "/dashboard/reports",
+      icon: FileText,
+    },
+    {
+      name: "Settings",
+      url: "/dashboard/settings",
+      icon: Settings2,
     },
   ],
 }
@@ -102,7 +99,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <a href="#">
+              <Link href="/dashboard">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <Command className="size-4" />
                 </div>
@@ -110,14 +107,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <span className="truncate font-semibold">JagaKucing</span>
                   <span className="truncate text-xs">Admin Panel</span>
                 </div>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        <NavManagement items={data.management} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />

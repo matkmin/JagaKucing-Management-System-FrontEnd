@@ -41,20 +41,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           },
         })
 
-        if (!response.ok) {
-          // Token is invalid or expired on backend
+        if (response.status === 401) {
+          // Only logout if explicitly unauthorized
           throw new Error("Session expired")
         }
-
-        // Optional: Update user data in localStorage if needed
-        // const userData = await response.json()
-        // localStorage.setItem("user", JSON.stringify(userData))
+        
+        // For other errors (e.g. 429 Rate Limit, 500 Server Error), 
+        // we keep the session active to prevent annoyance.
+        // We only strictly validate 200 OK if critical.
 
       } catch (error) {
-        localStorage.removeItem("token")
-        localStorage.removeItem("user")
-        localStorage.removeItem("login_time")
-        router.push("/login")
+        // Only clear session if it was an explicit auth error
+        if (error instanceof Error && error.message === "Session expired") {
+          localStorage.removeItem("token")
+          localStorage.removeItem("user")
+          localStorage.removeItem("login_time")
+          router.push("/login")
+        }
+        // Network errors or server errors -> Do nothing, let the user stay logged in
       } finally {
         setIsValidating(false)
       }
